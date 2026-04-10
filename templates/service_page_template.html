@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Placeholders -->
+    <title>{{PLACEHOLDER_TITLE_TAG}}</title>
+    <meta name="description" content="{{PLACEHOLDER_META_DESCRIPTION}}">
+    <meta name="keywords" content="{{PLACEHOLDER_KEYWORDS}}">
+    <meta name="author" content="{{PLACEHOLDER_BUSINESS_NAME}}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="{{PLACEHOLDER_TITLE_TAG}}">
+    <meta property="og:description" content="{{PLACEHOLDER_META_DESCRIPTION}}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{PLACEHOLDER_PAGE_URL}}">
+    <meta property="og:image" content="{{PLACEHOLDER_FEATURED_IMAGE}}">
+
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "{{PLACEHOLDER_SERVICE_TYPE}}",
+        "provider": {
+            "@type": "LocalBusiness",
+            "name": "{{PLACEHOLDER_BUSINESS_NAME}}",
+            "image": "{{PLACEHOLDER_FEATURED_IMAGE}}",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "{{PLACEHOLDER_ADDRESS}}",
+                "addressLocality": "{{PLACEHOLDER_CITY}}",
+                "addressRegion": "{{PLACEHOLDER_STATE}}",
+                "postalCode": "{{PLACEHOLDER_POSTAL_CODE}}",
+                "addressCountry": "{{PLACEHOLDER_COUNTRY}}"
+            },
+            "telephone": "{{PLACEHOLDER_PHONE}}",
+            "email": "{{PLACEHOLDER_EMAIL}}",
+            "url": "{{PLACEHOLDER_PAGE_URL}}",
+            "openingHours": "{{PLACEHOLDER_OPENING_HOURS}}"
+        },
+        "description": "{{PLACEHOLDER_SERVICE_DESCRIPTION}}"
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>{{PLACEHOLDER_H1}}</h1>
+        <p>{{PLACEHOLDER_SERVICE_TYPE}} by {{PLACEHOLDER_BUSINESS_NAME}}</p>
+    </header>
+
+    <!-- Service Content Sections -->
+    <section>
+        <h2>{{PLACEHOLDER_H2_1}}</h2>
+        <p>{{PLACEHOLDER_CONTENT_SECTION_1}}</p>
+    </section>
+
+    <section>
+        <h2>{{PLACEHOLDER_H2_2}}</h2>
+        <p>{{PLACEHOLDER_CONTENT_SECTION_2}}</p>
+    </section>
+
+    <section>
+        <h2>{{PLACEHOLDER_H2_3}}</h2>
+        <p>{{PLACEHOLDER_CONTENT_SECTION_3}}</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "{{PLACEHOLDER_FAQ_QUESTION_1}}",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "{{PLACEHOLDER_FAQ_ANSWER_1}}"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "{{PLACEHOLDER_FAQ_QUESTION_2}}",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "{{PLACEHOLDER_FAQ_ANSWER_2}}"
+                }
+            }
+        ]
+    }
+    </script>
+</body>
+</html>

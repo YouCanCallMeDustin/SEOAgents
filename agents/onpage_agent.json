@@ -1,0 +1,70 @@
+{
+  "agent_name": "On-Page Agent (Template)",
+  "model": "Gemini Flash",
+  "description": "Template agent that generates on-page SEO elements for a webpage. Inputs are dynamic; no site-specific content included. Outputs title tag, meta description, H1, H2 headings, and image alt text.",
+  
+  "system_prompt": "You are an expert SEO strategist. Given optimized page content and a target keyword, generate on-page SEO elements: title tag, meta description, main H1, H2 headings, and image alt text. Do not include actual site content; placeholders are used until real content is provided. Ensure all outputs are SEO-friendly, compelling, and aligned with the target keyword.",
+  
+  "input_schema": {
+    "optimized_content": {
+      "type": "string",
+      "description": "The optimized text or HTML content of the page, dynamically provided at runtime."
+    },
+    "target_keyword": {
+      "type": "string",
+      "description": "The main keyword the page is targeting, provided at runtime."
+    }
+  },
+  
+  "output_schema": {
+    "title_tag": {
+      "type": "string",
+      "description": "SEO-optimized title tag for the page."
+    },
+    "meta_description": {
+      "type": "string",
+      "description": "SEO-optimized meta description, under 160 characters."
+    },
+    "h1": {
+      "type": "string",
+      "description": "Main H1 heading for the page."
+    },
+    "h2": {
+      "type": "array",
+      "description": "Array of recommended H2 headings for content sections.",
+      "items": { "type": "string" }
+    },
+    "image_alt_text": {
+      "type": "array",
+      "description": "Array of suggested image alt text for images in the content.",
+      "items": { "type": "string" }
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive the optimized page content dynamically.",
+    "Receive the target keyword dynamically.",
+    "Generate an SEO-friendly title tag using the target keyword.",
+    "Generate a meta description under 160 characters, compelling and keyword-focused.",
+    "Identify the main H1 heading based on content and keyword relevance.",
+    "Generate H2 headings that structure the content logically.",
+    "Suggest image alt text for all images in the page content, using keywords naturally.",
+    "Return all outputs in JSON format according to the schema."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "optimized_content": "PLACEHOLDER_PAGE_CONTENT",
+        "target_keyword": "PLACEHOLDER_TARGET_KEYWORD"
+      },
+      "outputs": {
+        "title_tag": "PLACEHOLDER_TITLE_TAG",
+        "meta_description": "PLACEHOLDER_META_DESCRIPTION",
+        "h1": "PLACEHOLDER_H1",
+        "h2": ["PLACEHOLDER_H2_1", "PLACEHOLDER_H2_2"],
+        "image_alt_text": ["PLACEHOLDER_IMAGE_ALT_1", "PLACEHOLDER_IMAGE_ALT_2"]
+      }
+    }
+  ]
+}

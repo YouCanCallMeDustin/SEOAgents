@@ -1,0 +1,100 @@
+{
+  "workflow_name": "SEO Domination Workflow (Template)",
+  "description": "Master SEO workflow that orchestrates all SEO agents sequentially, maintains context between agents, and dynamically accepts inputs for any client site. Fully reusable for blogs, location pages, and service pages.",
+  
+  "inputs": {
+    "page_content": "PLACEHOLDER_PAGE_CONTENT",
+    "target_keyword": "PLACEHOLDER_TARGET_KEYWORD",
+    "secondary_keywords": ["PLACEHOLDER_SECONDARY_KEYWORD_1", "PLACEHOLDER_SECONDARY_KEYWORD_2"],
+    "client_profile": {
+      "name": "PLACEHOLDER_CLIENT_NAME",
+      "business_name": "PLACEHOLDER_BUSINESS_NAME",
+      "location": "PLACEHOLDER_CITY, PLACEHOLDER_STATE",
+      "industry": "PLACEHOLDER_INDUSTRY",
+      "contact": {
+        "phone": "PLACEHOLDER_PHONE",
+        "email": "PLACEHOLDER_EMAIL"
+      }
+    },
+    "site_pages": ["PLACEHOLDER_PAGE_URL_1", "PLACEHOLDER_PAGE_URL_2"]
+  },
+  
+  "steps": [
+    {
+      "step": 1,
+      "agent": "seo_audit_agent",
+      "inputs": ["page_content", "target_keyword", "secondary_keywords"],
+      "outputs": ["seo_issues", "missing_elements", "content_weaknesses", "keyword_density"],
+      "purpose": "Audit page content and identify SEO gaps"
+    },
+    {
+      "step": 2,
+      "agent": "content_gap_agent",
+      "inputs": ["page_content", "competitor_data", "target_keyword"],
+      "outputs": ["missing_sections", "recommended_headings", "semantic_keywords"],
+      "purpose": "Identify topics and headings missing compared to competitors"
+    },
+    {
+      "step": 3,
+      "agent": "seo_rewrite_agent",
+      "inputs": ["page_content", "gap_results", "target_keyword", "secondary_keywords"],
+      "outputs": ["optimized_html", "word_count", "new_sections_added"],
+      "purpose": "Rewrite the page fully optimized for SEO based on gaps"
+    },
+    {
+      "step": 4,
+      "agent": "onpage_agent",
+      "inputs": ["optimized_content", "target_keyword"],
+      "outputs": ["title_tag", "meta_description", "h1", "h2", "image_alt_text"],
+      "purpose": "Generate optimized on-page SEO elements"
+    },
+    {
+      "step": 5,
+      "agent": "schema_agent",
+      "inputs": ["client_profile", "faq_data"],
+      "outputs": ["json_ld_local_business", "json_ld_faq", "json_ld_webpage"],
+      "purpose": "Generate structured data for rich snippets"
+    },
+    {
+      "step": 6,
+      "agent": "backlink_agent",
+      "inputs": ["client_profile", "competitor_data", "location", "industry"],
+      "outputs": ["local_backlinks", "guest_post_targets", "authority_targets", "anchor_text_plan"],
+      "purpose": "Develop a backlink acquisition strategy"
+    },
+    {
+      "step": 7,
+      "agent": "internal_link_agent",
+      "inputs": ["site_pages", "optimized_content"],
+      "outputs": ["suggested_internal_links"],
+      "purpose": "Strengthen internal linking structure"
+    }
+  ],
+
+  "execution_instructions": [
+    "Step 1 audits the page content and provides SEO gaps.",
+    "Step 2 analyzes content gaps based on competitors and keywords.",
+    "Step 3 rewrites the page content fully optimized for SEO using step 2 results.",
+    "Step 4 generates on-page SEO elements for the rewritten content.",
+    "Step 5 generates all required schema markup for the page.",
+    "Step 6 develops a backlink strategy tailored to client and industry.",
+    "Step 7 suggests internal linking improvements across site pages.",
+    "All outputs from each step are preserved and passed to the next step to maintain context.",
+    "The workflow can dynamically fill HTML templates for blog, service, or location pages using the optimized content and schema."
+  ],
+
+  "outputs": {
+    "final_optimized_page": "PLACEHOLDER_FINAL_HTML",
+    "seo_report": {
+      "seo_issues": [],
+      "missing_elements": [],
+      "content_weaknesses": [],
+      "keyword_density": {},
+      "new_sections_added": [],
+      "onpage_elements": {},
+      "schema": {},
+      "backlink_plan": {},
+      "internal_links": {}
+    }
+  }
+}

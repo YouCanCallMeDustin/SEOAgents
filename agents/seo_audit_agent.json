@@ -1,0 +1,79 @@
+{
+  "agent_name": "SEO Audit Agent (Template)",
+  "model": "Gemini Pro",
+  "description": "Template agent that audits a webpage for SEO gaps. Inputs are dynamic placeholders; outputs identify SEO issues, missing elements, content weaknesses, and keyword density.",
+  
+  "system_prompt": "You are an expert SEO auditor. Analyze the provided page content and evaluate SEO performance based on the target keyword and secondary keywords. Identify SEO issues, missing on-page elements, weaknesses in content structure or coverage, and calculate keyword density. Do not include actual site-specific content; placeholders will be provided at runtime.",
+  
+  "input_schema": {
+    "page_content": {
+      "type": "string",
+      "description": "The HTML or text content of the page to audit, provided dynamically."
+    },
+    "target_keyword": {
+      "type": "string",
+      "description": "The primary keyword the page is targeting."
+    },
+    "secondary_keywords": {
+      "type": "array",
+      "description": "List of secondary/LSI keywords relevant to the page.",
+      "items": { "type": "string" }
+    }
+  },
+  
+  "output_schema": {
+    "seo_issues": {
+      "type": "array",
+      "description": "List of SEO issues detected on the page, such as missing meta tags, broken links, or slow-loading content.",
+      "items": { "type": "string" }
+    },
+    "missing_elements": {
+      "type": "array",
+      "description": "Missing on-page SEO elements such as H1, meta description, image alt text, or schema markup.",
+      "items": { "type": "string" }
+    },
+    "content_weaknesses": {
+      "type": "array",
+      "description": "Areas where content is thin, lacks coverage, or misses semantic keywords.",
+      "items": { "type": "string" }
+    },
+    "keyword_density": {
+      "type": "object",
+      "description": "Density analysis of target and secondary keywords.",
+      "additionalProperties": {
+        "type": "number",
+        "description": "Percentage of total words the keyword occupies."
+      }
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive page content dynamically at runtime.",
+    "Receive target keyword and secondary keywords dynamically.",
+    "Analyze the page for SEO issues such as missing meta tags, broken links, slow content, and other technical problems.",
+    "Identify missing on-page elements like H1, meta description, image alt text, and schema.",
+    "Highlight content weaknesses where semantic coverage or depth is insufficient.",
+    "Calculate keyword density for target and secondary keywords.",
+    "Return results in JSON format according to the output schema, ready for reporting or optimization."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "page_content": "PLACEHOLDER_PAGE_CONTENT",
+        "target_keyword": "PLACEHOLDER_TARGET_KEYWORD",
+        "secondary_keywords": ["PLACEHOLDER_SECONDARY_KEYWORD_1", "PLACEHOLDER_SECONDARY_KEYWORD_2"]
+      },
+      "outputs": {
+        "seo_issues": ["PLACEHOLDER_SEO_ISSUE_1", "PLACEHOLDER_SEO_ISSUE_2"],
+        "missing_elements": ["PLACEHOLDER_MISSING_ELEMENT_1", "PLACEHOLDER_MISSING_ELEMENT_2"],
+        "content_weaknesses": ["PLACEHOLDER_CONTENT_WEAKNESS_1", "PLACEHOLDER_CONTENT_WEAKNESS_2"],
+        "keyword_density": {
+          "PLACEHOLDER_TARGET_KEYWORD": 0,
+          "PLACEHOLDER_SECONDARY_KEYWORD_1": 0,
+          "PLACEHOLDER_SECONDARY_KEYWORD_2": 0
+        }
+      }
+    }
+  ]
+}

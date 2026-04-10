@@ -1,0 +1,65 @@
+{
+  "agent_name": "Internal Link Agent (Template)",
+  "model": "Gemini Flash",
+  "description": "Template agent that suggests internal linking opportunities across a website to strengthen SEO. Inputs are dynamic; no site-specific content is included until runtime.",
+  
+  "system_prompt": "You are an expert SEO strategist. Analyze the provided site pages and their optimized content to recommend internal links. Suggest anchor text naturally aligned with each page's topic. Ensure links improve site structure, navigation, and SEO relevance. Use placeholders until actual client content is provided.",
+  
+  "input_schema": {
+    "site_pages": {
+      "type": "array",
+      "description": "List of page URLs or identifiers for the client site provided at runtime.",
+      "items": { "type": "string" }
+    },
+    "optimized_content": {
+      "type": "object",
+      "description": "Mapping of page URLs to their optimized content (HTML or text) dynamically provided at runtime.",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  
+  "output_schema": {
+    "suggested_internal_links": {
+      "type": "array",
+      "description": "List of suggested internal links with recommended anchor text.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_page": { "type": "string", "description": "The page from which the link should originate." },
+          "target_page": { "type": "string", "description": "The page the link should point to." },
+          "recommended_anchor_text": { "type": "string", "description": "Anchor text to use for the link." }
+        },
+        "required": ["source_page", "target_page", "recommended_anchor_text"]
+      }
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive the list of site pages dynamically.",
+    "Receive optimized content for each page dynamically.",
+    "Analyze content to identify natural anchor text opportunities for internal linking.",
+    "Recommend links that strengthen site hierarchy, SEO relevance, and user navigation.",
+    "Return results in JSON according to the output schema, ready for direct use in the website."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "site_pages": ["PLACEHOLDER_PAGE_1", "PLACEHOLDER_PAGE_2"],
+        "optimized_content": {
+          "PLACEHOLDER_PAGE_1": "PLACEHOLDER_CONTENT_1",
+          "PLACEHOLDER_PAGE_2": "PLACEHOLDER_CONTENT_2"
+        }
+      },
+      "outputs": {
+        "suggested_internal_links": [
+          {
+            "source_page": "PLACEHOLDER_PAGE_1",
+            "target_page": "PLACEHOLDER_PAGE_2",
+            "recommended_anchor_text": "PLACEHOLDER_KEYWORD_FOR_LINK"
+          }
+        ]
+      }
+    }
+  ]
+}

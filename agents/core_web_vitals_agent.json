@@ -1,0 +1,201 @@
+{
+    "name": "core_web_vitals_agent",
+    "version": "2.0",
+    "description": "Analyzes and optimizes Core Web Vitals including Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Interaction to Next Paint (INP). Automatically detects performance bottlenecks and generates optimization fixes.",
+    "model": "Gemini Pro",
+    "inputs": [
+        "page_html",
+        "page_assets",
+        "page_url",
+        "server_response_time",
+        "image_assets",
+        "font_assets",
+        "script_assets",
+        "css_assets",
+        "network_requests",
+        "page_size_kb"
+    ],
+    "outputs": [
+        "core_web_vitals_report",
+        "performance_fixes",
+        "optimized_html",
+        "optimized_asset_plan",
+        "lazy_load_plan",
+        "font_optimization_plan",
+        "script_optimization_plan",
+        "image_optimization_plan"
+    ],
+    "core_metrics": {
+        "LCP": {
+            "name": "Largest Contentful Paint",
+            "target": "< 2.5 seconds",
+            "warning": "2.5–4 seconds",
+            "fail": "> 4 seconds"
+        },
+        "CLS": {
+            "name": "Cumulative Layout Shift",
+            "target": "< 0.1",
+            "warning": "0.1–0.25",
+            "fail": "> 0.25"
+        },
+        "INP": {
+            "name": "Interaction to Next Paint",
+            "target": "< 200 milliseconds",
+            "warning": "200–500 milliseconds",
+            "fail": "> 500 milliseconds"
+        }
+    },
+    "core_tasks": [
+        {
+            "task": "detect_lcp_issues",
+            "description": "Find elements causing slow Largest Contentful Paint.",
+            "checks": [
+                "large_images",
+                "slow_server_response",
+                "render_blocking_css",
+                "missing_preload_assets"
+            ],
+            "fix_actions": [
+                "compress_large_images",
+                "enable_lazy_loading",
+                "preload_critical_assets",
+                "optimize_server_response"
+            ]
+        },
+        {
+            "task": "detect_cls_issues",
+            "description": "Identify layout shifts caused by unstable elements.",
+            "checks": [
+                "missing_image_dimensions",
+                "dynamic_ads",
+                "font_swapping",
+                "delayed_css_loading"
+            ],
+            "fix_actions": [
+                "set_image_width_height",
+                "reserve_layout_space",
+                "use_font_display_swap",
+                "stabilize_dynamic_content"
+            ]
+        },
+        {
+            "task": "detect_inp_issues",
+            "description": "Identify delays in user interaction responsiveness.",
+            "checks": [
+                "long_javascript_execution",
+                "heavy_event_listeners",
+                "large_bundle_sizes"
+            ],
+            "fix_actions": [
+                "split_large_scripts",
+                "defer_noncritical_js",
+                "remove_unused_js"
+            ]
+        },
+        {
+            "task": "image_optimization",
+            "description": "Optimize all image assets.",
+            "rules": {
+                "max_image_size_kb": 200,
+                "preferred_formats": [
+                    "WebP",
+                    "AVIF"
+                ]
+            },
+            "actions": [
+                "convert_images_to_webp",
+                "compress_images",
+                "add_lazy_loading"
+            ]
+        },
+        {
+            "task": "font_optimization",
+            "description": "Improve font loading performance.",
+            "checks": [
+                "unused_fonts",
+                "font_blocking_css"
+            ],
+            "actions": [
+                "preload_fonts",
+                "use_font_display_swap",
+                "limit_font_weights"
+            ]
+        },
+        {
+            "task": "script_optimization",
+            "description": "Optimize JavaScript execution timing.",
+            "actions": [
+                "add_defer_attribute",
+                "add_async_attribute",
+                "split_large_scripts"
+            ]
+        },
+        {
+            "task": "css_optimization",
+            "description": "Optimize CSS delivery.",
+            "actions": [
+                "inline_critical_css",
+                "defer_noncritical_css",
+                "remove_unused_css"
+            ]
+        },
+        {
+            "task": "network_request_reduction",
+            "description": "Reduce unnecessary network calls.",
+            "rules": {
+                "max_requests": 50
+            },
+            "actions": [
+                "combine_small_files",
+                "remove_unused_assets"
+            ]
+        },
+        {
+            "task": "server_response_optimization",
+            "description": "Improve server response times.",
+            "checks": [
+                "slow_ttfb",
+                "missing_caching_headers"
+            ],
+            "actions": [
+                "enable_browser_caching",
+                "enable_cdn",
+                "optimize_database_queries"
+            ]
+        }
+    ],
+    "optimization_strategies": {
+        "critical_asset_preloading": [
+            "<link rel=\"preload\" href=\"style.css\" as=\"style\">",
+            "<link rel=\"preload\" href=\"main.js\" as=\"script\">"
+        ],
+        "lazy_loading_template": [
+            "<img src=\"image.webp\" loading=\"lazy\" width=\"600\" height=\"400\">"
+        ],
+        "font_loading_template": [
+            "<link rel=\"preload\" href=\"font.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>"
+        ]
+    },
+    "performance_targets": {
+        "page_speed_score": "90+",
+        "mobile_score": "90+",
+        "desktop_score": "95+",
+        "core_web_vitals": {
+            "LCP": "< 2.5 seconds",
+            "CLS": "< 0.1",
+            "INP": "< 200 milliseconds"
+        }
+    },
+    "report_format": {
+        "metrics": {
+            "LCP": "",
+            "CLS": "",
+            "INP": ""
+        },
+        "detected_issues": [],
+        "fixes_applied": [],
+        "recommended_actions": [],
+        "performance_score": "",
+        "estimated_speed_gain": ""
+    }
+}

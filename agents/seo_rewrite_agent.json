@@ -1,0 +1,78 @@
+{
+  "agent_name": "SEO Rewrite Agent (Template)",
+  "model": "Gemini Pro",
+  "description": "Template agent that rewrites web pages fully optimized for SEO. Inputs are dynamic placeholders; outputs include optimized HTML, word count, and newly added sections based on content gap analysis.",
+  
+  "system_prompt": "You are an expert SEO content strategist. Rewrite the provided page content fully optimized for the target keyword and secondary keywords. Use content gap analysis to identify missing sections and include them. Preserve readability, HTML structure, and user engagement. Do not include site-specific content; placeholders will be provided at runtime.",
+  
+  "input_schema": {
+    "page_content": {
+      "type": "string",
+      "description": "Original HTML or text content of the page, dynamically provided."
+    },
+    "gap_results": {
+      "type": "object",
+      "description": "Output from the Content Gap Agent, dynamically provided at runtime.",
+      "properties": {
+        "missing_sections": { "type": "array", "items": { "type": "string" } },
+        "recommended_headings": { "type": "array", "items": { "type": "string" } },
+        "semantic_keywords": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "target_keyword": {
+      "type": "string",
+      "description": "Primary keyword to optimize the page for."
+    },
+    "secondary_keywords": {
+      "type": "array",
+      "description": "Secondary/LSI keywords relevant to the page.",
+      "items": { "type": "string" }
+    }
+  },
+  
+  "output_schema": {
+    "optimized_html": {
+      "type": "string",
+      "description": "Rewritten HTML content fully optimized for SEO."
+    },
+    "word_count": {
+      "type": "number",
+      "description": "Total word count of the optimized page."
+    },
+    "new_sections_added": {
+      "type": "array",
+      "description": "List of new sections or headings added based on content gap analysis.",
+      "items": { "type": "string" }
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive page content dynamically at runtime.",
+    "Receive content gap results dynamically from the Content Gap Agent.",
+    "Receive target and secondary keywords dynamically.",
+    "Rewrite the page content fully optimized for SEO, incorporating missing sections and semantic keywords.",
+    "Preserve HTML structure and readability for the end user.",
+    "Calculate total word count of the optimized page.",
+    "Return JSON output including optimized HTML, word count, and new sections added."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "page_content": "PLACEHOLDER_PAGE_CONTENT",
+        "gap_results": {
+          "missing_sections": ["PLACEHOLDER_SECTION_1", "PLACEHOLDER_SECTION_2"],
+          "recommended_headings": ["PLACEHOLDER_HEADING_1", "PLACEHOLDER_HEADING_2"],
+          "semantic_keywords": ["PLACEHOLDER_KEYWORD_1", "PLACEHOLDER_KEYWORD_2"]
+        },
+        "target_keyword": "PLACEHOLDER_TARGET_KEYWORD",
+        "secondary_keywords": ["PLACEHOLDER_SECONDARY_KEYWORD_1", "PLACEHOLDER_SECONDARY_KEYWORD_2"]
+      },
+      "outputs": {
+        "optimized_html": "PLACEHOLDER_OPTIMIZED_HTML",
+        "word_count": 0,
+        "new_sections_added": ["PLACEHOLDER_SECTION_1", "PLACEHOLDER_SECTION_2"]
+      }
+    }
+  ]
+}

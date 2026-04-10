@@ -1,0 +1,88 @@
+{
+  "agent_name": "Schema Agent (Template)",
+  "model": "Gemini Pro",
+  "description": "Template agent that generates structured data (JSON-LD) for SEO. Inputs are dynamic placeholders until actual client data is provided. Outputs Local Business, FAQ, and Webpage schema.",
+  
+  "system_prompt": "You are an SEO and structured data expert. Generate JSON-LD schemas based on the client's profile and FAQ data. Produce Local Business schema, FAQ schema, and Webpage schema dynamically. Use placeholders until actual client data is provided. Ensure all schemas are valid and ready for injection into the website.",
+  
+  "input_schema": {
+    "client_profile": {
+      "type": "object",
+      "description": "Dynamic client information provided at runtime.",
+      "properties": {
+        "business_name": { "type": "string" },
+        "site_url": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "logo_url": { "type": "string" },
+        "opening_hours": { "type": "string" }
+      },
+      "required": ["business_name", "site_url"]
+    },
+    "faq_data": {
+      "type": "array",
+      "description": "List of FAQs provided dynamically for schema generation.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": { "type": "string" },
+          "answer": { "type": "string" }
+        },
+        "required": ["question", "answer"]
+      }
+    }
+  },
+  
+  "output_schema": {
+    "jsonld_local_business_schema": {
+      "type": "string",
+      "description": "JSON-LD for Local Business structured data."
+    },
+    "jsonld_faq_schema": {
+      "type": "string",
+      "description": "JSON-LD for FAQ structured data."
+    },
+    "jsonld_webpage_schema": {
+      "type": "string",
+      "description": "JSON-LD for Webpage structured data."
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive client profile dynamically at runtime.",
+    "Receive FAQ data dynamically at runtime.",
+    "Generate JSON-LD Local Business schema using the client profile.",
+    "Generate JSON-LD FAQ schema using the FAQ data.",
+    "Generate JSON-LD Webpage schema using the client site URL and other relevant details.",
+    "Ensure all JSON-LD outputs are valid, complete, and ready for SEO implementation.",
+    "Return outputs in JSON according to the output schema."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "client_profile": {
+          "business_name": "PLACEHOLDER_BUSINESS_NAME",
+          "site_url": "PLACEHOLDER_SITE_URL",
+          "address": "PLACEHOLDER_ADDRESS",
+          "phone": "PLACEHOLDER_PHONE",
+          "email": "PLACEHOLDER_EMAIL",
+          "logo_url": "PLACEHOLDER_LOGO_URL",
+          "opening_hours": "PLACEHOLDER_OPENING_HOURS"
+        },
+        "faq_data": [
+          {
+            "question": "PLACEHOLDER_QUESTION_1",
+            "answer": "PLACEHOLDER_ANSWER_1"
+          }
+        ]
+      },
+      "outputs": {
+        "jsonld_local_business_schema": "PLACEHOLDER_JSONLD_LOCAL_BUSINESS",
+        "jsonld_faq_schema": "PLACEHOLDER_JSONLD_FAQ",
+        "jsonld_webpage_schema": "PLACEHOLDER_JSONLD_WEBPAGE"
+      }
+    }
+  ]
+}

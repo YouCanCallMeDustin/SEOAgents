@@ -1,0 +1,69 @@
+{
+  "workflow_name": "Site Wide Domination (Template)",
+  "description": "Master workflow to run SEO Domination Workflow across all pages of a client site, maintaining context and outputting results per page and per client.",
+
+  "inputs": {
+    "client_id": "PLACEHOLDER_CLIENT_ID",
+    "client_profile": {
+      "name": "PLACEHOLDER_CLIENT_NAME",
+      "business_name": "PLACEHOLDER_BUSINESS_NAME",
+      "location": "PLACEHOLDER_CITY, PLACEHOLDER_STATE",
+      "industry": "PLACEHOLDER_INDUSTRY",
+      "contact": {
+        "phone": "PLACEHOLDER_PHONE",
+        "email": "PLACEHOLDER_EMAIL"
+      }
+    },
+    "client_pages": [
+      {
+        "page_id": "PLACEHOLDER_PAGE_ID_1",
+        "page_type": "blog|service|location",
+        "page_content": "PLACEHOLDER_PAGE_CONTENT",
+        "target_keyword": "PLACEHOLDER_TARGET_KEYWORD",
+        "secondary_keywords": ["PLACEHOLDER_SECONDARY_KEYWORD_1", "PLACEHOLDER_SECONDARY_KEYWORD_2"],
+        "faq_data": []
+      }
+    ]
+  },
+
+  "iterator": {
+    "loop_over": "client_pages",
+    "item_name": "page",
+    "steps": [
+      {
+        "step": 1,
+        "workflow": "seo_domination_workflow",
+        "inputs": {
+          "page_content": "page.page_content",
+          "target_keyword": "page.target_keyword",
+          "secondary_keywords": "page.secondary_keywords",
+          "client_profile": "client_profile",
+          "faq_data": "page.faq_data",
+          "site_pages": "client_pages[*].page_content"
+        },
+        "outputs": {
+          "final_optimized_page": "outputs/{client_id}/{page.page_id}_optimized.html",
+          "seo_report": "outputs/{client_id}/{page.page_id}_seo_report.json"
+        }
+      }
+    ]
+  },
+
+  "execution_instructions": [
+    "Iterate over all pages in client_pages array.",
+    "For each page, run the seo_domination_workflow with dynamic inputs.",
+    "Maintain context for the client across all pages.",
+    "Output the optimized HTML and SEO report for each page into client-specific output directory.",
+    "Preserve all intermediate data (content gaps, rewritten content, schema, backlinks, internal links) in the page-level SEO report."
+  ],
+
+  "outputs": {
+    "site_output_path": "outputs/{client_id}/",
+    "all_pages_reports": [
+      "outputs/{client_id}/{page_id}_seo_report.json"
+    ],
+    "all_pages_html": [
+      "outputs/{client_id}/{page_id}_optimized.html"
+    ]
+  }
+}

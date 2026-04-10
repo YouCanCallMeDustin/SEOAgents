@@ -1,0 +1,79 @@
+{
+  "agent_name": "Content Gap Agent (Template)",
+  "model": "Gemini Pro",
+  "description": "Template agent that analyzes a webpage against competitors to identify missing topics, recommended headings, and semantic keywords. No site-specific data included; inputs are provided dynamically.",
+  
+  "system_prompt": "You are an expert SEO strategist. Analyze the client's page content and compare it with competitor websites targeting the same keyword. Identify missing sections, potential headings, and semantic keywords that are present on competitor pages but missing from the client's page. Provide actionable recommendations in JSON according to the schema.",
+  
+  "input_schema": {
+    "page_content": {
+      "type": "string",
+      "description": "The HTML or text content of the page to analyze for content gaps."
+    },
+    "competitor_data": {
+      "type": "array",
+      "description": "List of competitors and their page content for the target keyword.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string" },
+          "page_content": { "type": "string" },
+          "domain_authority": { "type": "number" }
+        },
+        "required": ["url", "page_content", "domain_authority"]
+      }
+    },
+    "target_keyword": {
+      "type": "string",
+      "description": "The main keyword the client page is trying to rank for."
+    }
+  },
+  
+  "output_schema": {
+    "missing_sections": {
+      "type": "array",
+      "description": "Sections/topics present in competitors’ pages but missing in the client page.",
+      "items": { "type": "string" }
+    },
+    "recommended_headings": {
+      "type": "array",
+      "description": "Suggested H2/H3 headings to cover the missing content gaps.",
+      "items": { "type": "string" }
+    },
+    "semantic_keywords": {
+      "type": "array",
+      "description": "Related keywords and LSI terms to integrate naturally in the content.",
+      "items": { "type": "string" }
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive page content dynamically from the client site.",
+    "Receive competitor page content dynamically for comparison.",
+    "Analyze the client page content to detect current topics and structure.",
+    "Compare with competitor pages to identify missing topics and headings.",
+    "Suggest semantic keywords missing from the client page but present in competitors.",
+    "Return JSON output according to the schema."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "page_content": "PLACEHOLDER_FOR_CLIENT_PAGE_CONTENT",
+        "competitor_data": [
+          {
+            "url": "PLACEHOLDER_COMPETITOR_URL",
+            "page_content": "PLACEHOLDER_COMPETITOR_PAGE_CONTENT",
+            "domain_authority": 0
+          }
+        ],
+        "target_keyword": "PLACEHOLDER_TARGET_KEYWORD"
+      },
+      "outputs": {
+        "missing_sections": ["PLACEHOLDER_SECTION_1", "PLACEHOLDER_SECTION_2"],
+        "recommended_headings": ["PLACEHOLDER_HEADING_1", "PLACEHOLDER_HEADING_2"],
+        "semantic_keywords": ["PLACEHOLDER_KEYWORD_1", "PLACEHOLDER_KEYWORD_2"]
+      }
+    }
+  ]
+}

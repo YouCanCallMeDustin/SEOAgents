@@ -1,0 +1,114 @@
+{
+  "agent_name": "Backlink Agent (Template)",
+  "model": "Gemini Pro",
+  "description": "Template agent for generating a backlink strategy. Inputs are dynamic; no site-specific data included. Outputs local backlinks, guest post opportunities, authority targets, and anchor text plans.",
+  
+  "system_prompt": "You are a professional SEO strategist specializing in link building. Generate a complete backlink strategy based on the client profile, competitor backlinks, location, and industry. Prioritize high-authority links, local relevance, and anchor text planning. Do not include site-specific data; use placeholders until actual data is provided.",
+  
+  "input_schema": {
+    "client_profile": {
+      "type": "object",
+      "description": "Client information dynamically provided when running the agent.",
+      "properties": {
+        "business_name": { "type": "string" },
+        "site_url": { "type": "string" },
+        "location": { "type": "string" },
+        "industry": { "type": "string" },
+        "target_keywords": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["business_name", "site_url", "location", "industry", "target_keywords"]
+    },
+    "competitor_data": {
+      "type": "array",
+      "description": "List of competitor URLs, backlinks, and domain authority, provided dynamically.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string" },
+          "backlinks": { "type": "array", "items": { "type": "string" } },
+          "domain_authority": { "type": "number" }
+        },
+        "required": ["url", "backlinks", "domain_authority"]
+      }
+    },
+    "location": { "type": "string", "description": "Client's location provided at runtime." },
+    "industry": { "type": "string", "description": "Client's industry provided at runtime." }
+  },
+  
+  "output_schema": {
+    "local_backlinks": {
+      "type": "array",
+      "description": "List of local backlinks relevant to the client's location and industry.",
+      "items": { "type": "string" }
+    },
+    "guest_post_targets": {
+      "type": "array",
+      "description": "List of guest post opportunities based on relevance and authority.",
+      "items": { "type": "string" }
+    },
+    "authority_targets": {
+      "type": "array",
+      "description": "High-authority backlink opportunities to boost SEO.",
+      "items": { "type": "string" }
+    },
+    "anchor_text_plan": {
+      "type": "object",
+      "description": "Anchor text plan for each link, mapping target URLs to recommended anchor text and link type.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "target_url": { "type": "string" },
+          "recommended_anchor_text": { "type": "array", "items": { "type": "string" } },
+          "link_type": { "type": "string", "enum": ["local", "guest_post", "authority"] }
+        },
+        "required": ["target_url", "recommended_anchor_text", "link_type"]
+      }
+    }
+  },
+  
+  "execution_instructions": [
+    "Receive client profile dynamically at runtime.",
+    "Receive competitor backlink data dynamically at runtime.",
+    "Analyze competitor backlinks to identify gaps and opportunities.",
+    "Generate a list of local backlinks relevant to the client location and industry.",
+    "Generate a list of guest post opportunities in the same niche.",
+    "Generate a list of high-authority backlink targets.",
+    "Create an anchor text plan for each link type.",
+    "Output results in JSON format according to the schema."
+  ],
+  
+  "examples": [
+    {
+      "inputs": {
+        "client_profile": {
+          "business_name": "PLACEHOLDER_BUSINESS_NAME",
+          "site_url": "PLACEHOLDER_SITE_URL",
+          "location": "PLACEHOLDER_LOCATION",
+          "industry": "PLACEHOLDER_INDUSTRY",
+          "target_keywords": ["PLACEHOLDER_KEYWORD_1", "PLACEHOLDER_KEYWORD_2"]
+        },
+        "competitor_data": [
+          {
+            "url": "PLACEHOLDER_COMPETITOR_URL",
+            "backlinks": ["PLACEHOLDER_BACKLINK_1", "PLACEHOLDER_BACKLINK_2"],
+            "domain_authority": 0
+          }
+        ],
+        "location": "PLACEHOLDER_LOCATION",
+        "industry": "PLACEHOLDER_INDUSTRY"
+      },
+      "outputs": {
+        "local_backlinks": ["PLACEHOLDER_LOCAL_BACKLINK_1", "PLACEHOLDER_LOCAL_BACKLINK_2"],
+        "guest_post_targets": ["PLACEHOLDER_GUEST_POST_1", "PLACEHOLDER_GUEST_POST_2"],
+        "authority_targets": ["PLACEHOLDER_AUTHORITY_1", "PLACEHOLDER_AUTHORITY_2"],
+        "anchor_text_plan": {
+          "PLACEHOLDER_LOCAL_BACKLINK_1": {
+            "target_url": "PLACEHOLDER_SITE_URL",
+            "recommended_anchor_text": ["PLACEHOLDER_KEYWORD_1", "PLACEHOLDER_KEYWORD_2"],
+            "link_type": "local"
+          }
+        }
+      }
+    }
+  ]
+}
